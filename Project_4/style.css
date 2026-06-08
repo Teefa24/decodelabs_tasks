@@ -1,0 +1,152 @@
+/* =========================================
+   DECODELABS 2025 AESTHETICS & VARIABLES 
+   ========================================= */
+:root {
+    /* Color Palette [cite: 105] */
+    --clr-mocha-mousse: #A8856F; /* Stability [cite: 106, 109, 110] */
+    --clr-ethereal-blue: #A0D4E0; /* Trust [cite: 107, 111, 112] */
+    --clr-moonlit-grey: #F2F0EA; /* Refinement [cite: 108, 113] */
+
+    /* Typography [cite: 114, 115] */
+    --ff-heading: 'Montserrat', sans-serif;
+    --ff-body: 'Roboto', sans-serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--ff-body);
+    background-color: var(--clr-moonlit-grey);
+    color: #333;
+    line-height: 1.6;
+    /* Strategy: Start with a single column [cite: 149, 150] */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-family: var(--ff-heading);
+    color: var(--clr-mocha-mousse);
+}
+
+/* Base button micro-component ready for Flexbox [cite: 141] */
+.btn-primary {
+    background-color: var(--clr-ethereal-blue);
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--ff-heading);
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+}
+/* =========================================
+   HEADER & MICRO-COMPONENTS (FLEXBOX)
+   ========================================= */
+.primary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 40px;
+    background-color: #fff;
+    /* Keeps the logo and nav cleanly inside the container, preventing cut-offs on maximized screens */
+    box-sizing: border-box; 
+    border-bottom: 2px solid var(--clr-moonlit-grey);
+}
+
+.logo {
+    font-family: var(--ff-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--clr-mocha-mousse);
+    line-height: 1.2; /* Forces the text box to expand and prevents top clipping */
+    display: block;
+}
+
+.primary-navigation ul {
+    display: flex; /* Flexbox for the navigation micro-component */
+    gap: 20px;
+    list-style: none;
+}
+
+.primary-navigation a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.primary-navigation a:hover {
+    color: var(--clr-ethereal-blue);
+}
+
+/* =========================================
+   MACRO LAYOUT: CSS GRID (MOBILE-FIRST)
+   ========================================= */
+
+/* 1. Mobile (Default) - Single Column */
+.layout-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column by default */
+    gap: 20px;
+    padding: 20px;
+    flex-grow: 1; /* Pushes the footer to the bottom */
+}
+
+.sidebar {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.content-unit {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.content-unit h1 {
+    margin-bottom: 15px;
+}
+
+.content-unit p {
+    margin-bottom: 25px;
+}
+
+.primary-footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--clr-mocha-mousse);
+    color: var(--clr-moonlit-grey);
+    margin-top: auto;
+}
+
+/* 2. Tablet Layout (768px and up) */
+@media (min-width: 768px) {
+    .layout-grid {
+        /* Shift to a 2-column macro layout */
+        grid-template-columns: 250px 1fr; 
+        align-items: start; /* Prevents the sidebar from stretching the full height of the main content */
+    }
+}
+
+/* 3. Desktop Layout (1024px and up) */
+@media (min-width: 1024px) {
+    .layout-grid {
+        /* Lock the maximum width and center the grid on ultra-wide monitors */
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 40px; 
+    }
+    
+    .primary-header {
+        padding: 20px 40px; /* Give the header breathing room on large screens */
+    }
+}
